@@ -20,7 +20,7 @@ A fast, lightweight `.NET 10` extension for **Microsoft PowerToys Command Palett
    - Set **Bind to interfaces** to `127.0.0.1` (local machine only)
 
 ## Install from GitHub Release (No .NET SDK Required)
-1. Download `TodayFilesCmdPal_1.0.0.0_x64_dev.zip` from the [Releases](https://github.com/yavru421/TodayFilesCmdPal/releases) page and extract it to a permanent folder (e.g., `C:\Tools\TodayFilesCmdPal`).
+1. Download the latest `TodayFilesCmdPal_*_x64_dev.zip` from the [Releases](https://github.com/yavru421/TodayFilesCmdPal/releases) page and extract it to a permanent folder (e.g., `C:\Tools\TodayFilesCmdPal`).
 2. Run:
    ```pwsh
    pwsh -NoProfile -File .\install-unpacked.ps1

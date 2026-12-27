@@ -94,6 +94,7 @@ public static class EverythingFilter
         @"\__pycache__\",
         @"\obj\",
         @"\bin\",
+        @"\dist\",
         @"\.vs\",
         @"\temp\",
         @"\tmp\",

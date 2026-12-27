@@ -6,15 +6,23 @@ namespace TodayFilesCmdPal.Tests;
 public class EverythingClientTests
 {
     [Fact]
-    public void BuildEverythingQuery_DefaultsTo24HoursAndIncludesAllRoots()
+    public void BuildEverythingQuery_DefaultsTo24HoursAndIncludesUserRoots()
     {
         var q = EverythingFilter.BuildEverythingQuery("", "24h");
+        Assert.Contains("dm:last24hours", q);
+        Assert.Contains("Downloads\\", q);
+        Assert.Contains("ext:pdf;png;jpg;jpeg;webp;svg;mp4;mkv;mov;webm;avi", q);
+    }
+
+    [Fact]
+    public void BuildEverythingQuery_IncludesCustomWatchedRoots()
+    {
+        var q = EverythingFilter.BuildEverythingQuery("", "24h", [@"C:\dev\", @"G:\", @"H:\", @"B:\"]);
         Assert.Contains("dm:last24hours", q);
         Assert.Contains("\"C:\\dev\\\"", q);
         Assert.Contains("\"G:\\\"", q);
         Assert.Contains("\"H:\\\"", q);
         Assert.Contains("\"B:\\\"", q);
-        Assert.Contains("ext:pdf;png;jpg;jpeg;webp;svg;mp4;mkv;mov;webm;avi", q);
     }
 
     [Fact]

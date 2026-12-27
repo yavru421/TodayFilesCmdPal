@@ -47,11 +47,6 @@ public static class EverythingFilter
             }
         }
 
-        AddIfExists(roots, @"C:\dev\");
-        AddIfExists(roots, @"G:\");
-        AddIfExists(roots, @"H:\");
-        AddIfExists(roots, @"B:\");
-
         if (!string.IsNullOrWhiteSpace(userProfile))
         {
             AddIfExists(roots, Path.Combine(userProfile, "Downloads"));
@@ -59,6 +54,12 @@ public static class EverythingFilter
             AddIfExists(roots, Path.Combine(userProfile, "Documents"));
             AddIfExists(roots, Path.Combine(userProfile, "Pictures"));
             AddIfExists(roots, Path.Combine(userProfile, "Videos"));
+        }
+
+        var oneDrive = Environment.GetEnvironmentVariable("OneDrive");
+        if (!string.IsNullOrWhiteSpace(oneDrive))
+        {
+            AddIfExists(roots, oneDrive);
         }
 
         if (roots.Count == 0)
@@ -97,11 +98,6 @@ public static class EverythingFilter
         @"\temp\",
         @"\tmp\",
         @"\scratch\",
-        @"\exec_overflow\",
-        @"\.tempmediastorage\",
-        @"\browser_sandbox\",
-        @"\.gemini\antigravity\conversations\",
-        @"\.gemini\antigravity\brain\",
         @"\$recycle.bin\"
     ];
 

@@ -25,7 +25,7 @@ internal sealed class TodayFilesSettingsManager : JsonSettingsManager
             defaultValue: string.Join(';', EverythingFilter.GetDefaultRoots()))
         {
             Multiline = true,
-            Placeholder = @"C:\dev\;G:\;H:\;B:\;C:\Users\You\Downloads\"
+            Placeholder = @"C:\Users\You\Downloads\;C:\Users\You\Desktop\;D:\Projects\"
         };
 
         _everythingPort = new TextSetting(

@@ -2,6 +2,10 @@
 
 A fast, lightweight `.NET 10` extension for **Microsoft PowerToys Command Palette (`CmdPal`)** that shows the newest **PDFs, images, and videos** from the last 24 hours across your real work folders—filtering out browser caches, build artifacts, and temp junk—and opens them in one keystroke.
 
+![Today's Files Demo](docs/demo.gif)
+
+*[Watch full-resolution MP4 (1200×720)](docs/todaysfiles.mp4)*
+
 ## Features
 - **Instant 24-hour file feed** powered by [Voidtools Everything](https://www.voidtools.com/) HTTP Server (default port `7999`, configurable in Settings).
 - **Smart viewer routing:**

@@ -47,5 +47,11 @@ if (-not (Test-Path $manifest)) {
 Write-Host "Registering unpacked MSIX package from $manifest..."
 Add-AppxPackage -Register $manifest -ForceApplicationShutdown
 
+Write-Host "Reloading PowerToys Command Palette so it picks up the fresh COM server..."
+Stop-Process -Name 'TodayFilesCmdPal' -Force -ErrorAction SilentlyContinue
+Stop-Process -Name 'Microsoft.CmdPal.UI' -Force -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 400
+Start-Process explorer.exe 'shell:AppsFolder\Microsoft.CommandPalette_8wekyb3d8bbwe!App'
+
 $pkg = Get-AppxPackage -Name '*TodayFilesCmdPal*'
 Write-Host "Registered: $($pkg.PackageFullName)"

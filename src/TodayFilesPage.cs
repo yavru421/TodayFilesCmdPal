@@ -125,7 +125,7 @@ internal sealed partial class TodayFilesPage : DynamicListPage
     private readonly object _gate = new();
     private CancellationTokenSource? _cts;
     private IListItem[] _items = [];
-    private bool _loadedOnce;
+    private DateTime _lastRefreshUtc = DateTime.MinValue;
 
     public TodayFilesPage(TodayFilesSettingsManager settings)
     {
@@ -150,9 +150,18 @@ internal sealed partial class TodayFilesPage : DynamicListPage
 
     public override IListItem[] GetItems()
     {
-        if (!_loadedOnce)
+        var shouldRefresh = false;
+        lock (_gate)
         {
-            _loadedOnce = true;
+            if ((DateTime.UtcNow - _lastRefreshUtc).TotalSeconds >= 3)
+            {
+                _lastRefreshUtc = DateTime.UtcNow;
+                shouldRefresh = true;
+            }
+        }
+
+        if (shouldRefresh)
+        {
             TriggerRefresh(SearchText, immediate: true);
         }
 

@@ -28,8 +28,11 @@ $installScript = @'
 $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Stop-Process -Name 'TodayFilesCmdPal' -Force -ErrorAction SilentlyContinue
-Add-AppxPackage -Register (Join-Path $dir 'AppxManifest.xml')
-Write-Host "Registered Today's Files for PowerToys Command Palette!" -ForegroundColor Green
+Add-AppxPackage -Register (Join-Path $dir 'AppxManifest.xml') -ForceApplicationShutdown
+Stop-Process -Name 'Microsoft.CmdPal.UI' -Force -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 400
+Start-Process explorer.exe 'shell:AppsFolder\Microsoft.CommandPalette_8wekyb3d8bbwe!App'
+Write-Host "Registered Today's Files and reloaded PowerToys Command Palette!" -ForegroundColor Green
 '@
 Set-Content -Path (Join-Path $stageDir 'install-unpacked.ps1') -Value $installScript -Encoding UTF8
 

@@ -28,6 +28,7 @@ $installScript = @'
 $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Stop-Process -Name 'TodayFilesCmdPal' -Force -ErrorAction SilentlyContinue
+Get-AppxPackage -Name 'JohnDondlinger.TodayFilesCmdPal' | Remove-AppxPackage -ErrorAction SilentlyContinue
 Add-AppxPackage -Register (Join-Path $dir 'AppxManifest.xml') -ForceApplicationShutdown
 Stop-Process -Name 'Microsoft.CmdPal.UI' -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 400

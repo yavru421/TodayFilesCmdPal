@@ -45,6 +45,7 @@ if (-not (Test-Path $manifest)) {
 }
 
 Write-Host "Registering unpacked MSIX package from $manifest..."
+Get-AppxPackage -Name 'JohnDondlinger.TodayFilesCmdPal' | Remove-AppxPackage -ErrorAction SilentlyContinue
 Add-AppxPackage -Register $manifest -ForceApplicationShutdown
 
 Write-Host "Reloading PowerToys Command Palette so it picks up the fresh COM server..."
